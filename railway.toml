@@ -1,13 +1,19 @@
 # Railway deployment config
 # https://docs.railway.com/reference/config-as-code
+#
+# Build: Nixpacks autodetects Next.js — runs `npm ci` (install) then
+# `npm run build` (which runs `prisma generate && next build`). Don't
+# duplicate `npm ci` in buildCommand or it conflicts with the
+# /app/node_modules/.cache cache mount.
+#
+# Start: applies pending Prisma schema changes to `splashair` schema and
+# (idempotently) seeds the catalog before launching the server. Safe to
+# re-run on every deploy thanks to upserts in seed.ts.
 
 [build]
 builder = "NIXPACKS"
-buildCommand = "npm ci && npm run build"
 
 [deploy]
-# Apply pending Prisma migrations and (idempotently) seed the catalog before
-# starting the server. Safe to re-run on every deploy thanks to upserts in seed.ts.
 startCommand = "npm run release && npm start"
 healthcheckPath = "/"
 healthcheckTimeout = 100

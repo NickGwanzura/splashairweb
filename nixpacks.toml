@@ -1,6 +1,7 @@
-# Pin Node 20 for Railway's Nixpacks builder.
+# Pin Node 20 + OpenSSL for Railway's Nixpacks builder. Prisma needs OpenSSL
+# at runtime to talk to Postgres over TLS (Neon requires it).
+# Install/build/start phases are left to Nixpacks defaults — start command
+# lives in railway.toml so there's a single source of truth.
+
 [phases.setup]
 nixPkgs = ["nodejs_20", "openssl"]
-
-[start]
-cmd = "npm run release && npm start"
