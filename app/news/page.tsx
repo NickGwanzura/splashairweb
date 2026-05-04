@@ -18,28 +18,71 @@ const articles = [
 export default function NewsPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="bg-navy py-16 px-4">
-        <div className="mx-auto max-w-7xl">
-          <p className="section-eyebrow mb-2">Stay Informed</p>
-          <h1 className="font-display text-4xl font-black text-white md:text-5xl">News & Guides</h1>
-          <p className="mt-3 text-zinc-400 max-w-xl">HVAC tips, industry news, and product guides from the Splash Air team.</p>
+      {/* Hero */}
+      <div className="relative overflow-hidden bg-navy py-16 lg:py-24">
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-0 hidden h-96 w-96 rounded-full bg-cyan-DEFAULT/15 blur-3xl lg:block" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 hidden h-96 w-96 rounded-full bg-brand/25 blur-3xl lg:block" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 lg:px-6">
+          <p className="section-eyebrow">Stay Informed</p>
+          <h1 className="mt-3 font-display text-4xl font-black leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
+            News &amp;{' '}
+            <span className="bg-gradient-to-r from-cyan-light to-cyan-DEFAULT bg-clip-text text-transparent">
+              Guides
+            </span>
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            HVAC tips, industry news, and product guides from the Splash Air team.
+          </p>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-6">
+
+      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-6 lg:py-16">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map(article => (
-            <Link key={article.slug} href={`/news/${article.slug}`} className="group flex flex-col rounded-2xl border border-gray-100 bg-white overflow-hidden hover:shadow-md transition-shadow">
+            <Link
+              key={article.slug}
+              href={`/news/${article.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+            >
               <div className="relative aspect-video overflow-hidden bg-gray-100">
-                <Image src={article.image} alt={article.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-DEFAULT backdrop-blur-md shadow-sm">
+                  {article.category}
+                </span>
               </div>
-              <div className="flex flex-col flex-1 p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="rounded-full bg-cyan-pale px-2.5 py-0.5 text-xs font-semibold text-cyan-DEFAULT">{article.category}</span>
-                  <div className="flex items-center gap-1 text-xs text-gray-400"><Calendar size={12} />{new Date(article.date).toLocaleDateString('en-ZW', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-3 flex items-center gap-1.5 text-xs text-gray-400">
+                  <Calendar size={12} />
+                  <span className="tabular-nums">
+                    {new Date(article.date).toLocaleDateString('en-ZW', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </span>
                 </div>
-                <h3 className="font-display font-bold text-navy leading-snug mb-2 group-hover:text-brand transition-colors">{article.title}</h3>
-                <p className="text-sm text-gray-500 line-clamp-2 flex-1">{article.excerpt}</p>
-                <span className="mt-4 text-xs font-semibold text-cyan-light flex items-center gap-1">Read More <ArrowRight size={12} /></span>
+                <h3 className="mb-2 font-display text-base font-bold leading-snug text-navy transition-colors group-hover:text-brand">
+                  {article.title}
+                </h3>
+                <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-gray-500">{article.excerpt}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-cyan-DEFAULT">
+                  Read More
+                  <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
               </div>
             </Link>
           ))}

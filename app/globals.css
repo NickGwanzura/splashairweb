@@ -178,6 +178,21 @@
   box-shadow: 0 0 0 3px rgba(0, 197, 239, 0.35);
 }
 
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@theme {
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @utility diagonal-bottom {
   clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
 }
