@@ -1,0 +1,47 @@
+// Splash Air — product catalog
+// IMPORTANT: this DB is shared with another CRM that owns the `public` schema.
+// Our tables live in a dedicated `splashair` schema and never touch theirs.
+//
+// Apply: npx prisma db push   (safe: only manages tables in `splashair`)
+// Seed:  npm run db:seed
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["splashair"]
+}
+
+model Product {
+  id                String   @id
+  slug              String   @unique
+  name              String
+  brand             String
+  category          String
+  subCategory       String
+  btu               Int?
+  roomSizeMin       Int?
+  roomSizeMax       Int?
+  isInverter        Boolean  @default(false)
+  hasWifi           Boolean  @default(false)
+  energyRating      String?
+  priceUSD          Float
+  originalPriceUSD  Float?
+  images            String[]
+  description       String
+  specs             Json
+  inStock           Boolean  @default(true)
+  isFeatured        Boolean  @default(false)
+  badge             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([category])
+  @@index([brand])
+  @@index([isFeatured])
+  @@schema("splashair")
+}

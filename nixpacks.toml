@@ -1,0 +1,6 @@
+# Pin Node 20 for Railway's Nixpacks builder.
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl"]
+
+[start]
+cmd = "npm run release && npm start"
