@@ -14,8 +14,12 @@
 builder = "NIXPACKS"
 
 [deploy]
-startCommand = "npm run release && npm start"
+# `release` is best-effort: if DATABASE_URL is missing/unreachable, log it
+# but keep going so the server still binds to $PORT and the healthcheck
+# passes. The public site falls back to the static seed in lib/products.ts.
+# Admin pages will show a "DB not connected" notice until DATABASE_URL is set.
+startCommand = "npm run release || echo '[release] db push/seed failed — continuing without DB'; npm start"
 healthcheckPath = "/"
-healthcheckTimeout = 100
+healthcheckTimeout = 180
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 5
